@@ -1,0 +1,645 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Фон */
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #1a1a2e;
+  --bg-tertiary: #252540;
+  --border: #2f2f52;
+
+  /* Текст */
+  --text-primary: #f5f5fa;
+  --text-secondary: #a5a5c5;
+  --text-muted: #6f6f95;
+
+  /* Акценти */
+  --accent-blue: #60a5fa;
+  --accent-green: #86efac;
+  --accent-purple: #a78bfa;
+
+  /* Стани */
+  --success: #86efac;
+  --warning: #fbbf24;
+  --error: #f87171;
+
+  /* Градієнт для головних CTA і заголовка */
+  --gradient-primary: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px;
+  padding-bottom: 64px;
+}
+
+/* ---------- Типографіка ---------- */
+
+h1 {
+  font-size: 34px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+}
+
+h1.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 16px;
+  margin: 0 0 28px;
+}
+
+small,
+.small {
+  font-size: 13px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* ---------- Header ---------- */
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.header-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- Кнопки ---------- */
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  border: none;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease, opacity 220ms ease;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: #0f0f1a;
+  width: 100%;
+}
+
+.btn-primary:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(96, 165, 250, 0.25);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:not(:disabled):hover {
+  background: var(--bg-tertiary);
+}
+
+.btn-success {
+  background: var(--success);
+  color: #0f0f1a;
+}
+
+.btn-icon {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.btn-icon:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent-blue);
+  font-size: 14px;
+  padding: 0;
+  text-decoration: none;
+  transition: opacity 200ms ease;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Форма ---------- */
+
+.field-group {
+  margin-bottom: 28px;
+}
+
+.field-group > label,
+.field-group > .group-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  padding: 12px 14px;
+  font-size: 16px;
+  font-family: inherit;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+input[type="text"]::placeholder {
+  color: var(--text-muted);
+}
+
+input[type="text"]:focus-visible,
+input[type="number"]:focus-visible {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+
+input.input-error {
+  border-color: var(--error);
+}
+
+.participant-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.participant-row.entering {
+  animation: fadeSlideIn 220ms ease;
+}
+
+.participant-row.leaving {
+  opacity: 0;
+  transform: translateX(8px);
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.field-error {
+  color: var(--error);
+  font-size: 13px;
+  margin-top: 6px;
+  min-height: 0;
+}
+
+.checkbox-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease;
+  user-select: none;
+}
+
+.checkbox-pill:hover {
+  border-color: var(--accent-blue);
+}
+
+.checkbox-pill input[type="checkbox"] {
+  accent-color: var(--accent-blue);
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+.checkbox-pill.checked {
+  background: var(--bg-tertiary);
+  border-color: var(--accent-blue);
+}
+
+.number-input-wrap {
+  max-width: 140px;
+}
+
+/* ---------- Пул / статуси ---------- */
+
+.pool-counter {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 15px;
+  margin-bottom: 24px;
+  transition: border-color 200ms ease;
+}
+
+.pool-counter strong {
+  color: var(--accent-blue);
+}
+
+.alert {
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+  margin-top: 12px;
+  border: 1px solid transparent;
+}
+
+.alert-error {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: var(--error);
+}
+
+.alert-warning {
+  background: rgba(251, 191, 36, 0.1);
+  border-color: rgba(251, 191, 36, 0.3);
+  color: var(--warning);
+}
+
+/* ---------- Посилання ---------- */
+
+.link-box {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.link-box input {
+  flex: 1;
+  font-size: 14px;
+}
+
+.result-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.result-card .emoji {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.qr-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.qr-wrap canvas,
+.qr-wrap img {
+  border-radius: 12px;
+  background: #fff;
+  padding: 8px;
+}
+
+/* ---------- Модалка ---------- */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 18, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  max-width: 480px;
+  width: 100%;
+  transform: translateY(12px) scale(0.98);
+  transition: transform 220ms ease;
+}
+
+.modal-overlay.open .modal {
+  transform: translateY(0) scale(1);
+}
+
+.modal p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.modal .btn {
+  margin-top: 12px;
+}
+
+.rules-trigger {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-secondary);
+  padding: 8px 14px;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 200ms ease, color 200ms ease;
+  flex-shrink: 0;
+}
+
+.rules-trigger:hover {
+  border-color: var(--accent-blue);
+  color: var(--text-primary);
+}
+
+/* ---------- play.html: вибір імені ---------- */
+
+.name-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.name-btn {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text-primary);
+  padding: 16px 18px;
+  font-size: 17px;
+  font-weight: 500;
+  text-align: left;
+  transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease;
+}
+
+.name-btn:not(:disabled):hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-1px);
+}
+
+.name-btn:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.name-btn:disabled .taken-note {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ---------- play.html: завдання ---------- */
+
+.player-header {
+  margin-bottom: 24px;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.task-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: cardIn 320ms ease forwards;
+  transition: opacity 250ms ease;
+}
+
+@keyframes cardIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.task-card.done {
+  opacity: 0.5;
+}
+
+.task-card.done .task-text {
+  text-decoration: line-through;
+}
+
+.task-top {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.task-number {
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+  min-width: 22px;
+}
+
+.task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-text {
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.task-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.task-done-checkbox {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--success);
+  cursor: pointer;
+}
+
+/* ---------- Chips ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.chip-easy {
+  background: rgba(134, 239, 172, 0.15);
+  color: var(--accent-green);
+}
+
+.chip-medium {
+  background: rgba(167, 139, 250, 0.15);
+  color: var(--accent-purple);
+}
+
+.chip-hard {
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--error);
+}
+
+.chip-place {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+/* ---------- Стан помилки / порожній стан ---------- */
+
+.error-screen,
+.empty-state {
+  text-align: center;
+  padding: 64px 20px;
+}
+
+.error-screen .emoji,
+.empty-state .emoji {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.error-screen h2 {
+  margin-bottom: 10px;
+}
+
+.error-screen p {
+  color: var(--text-secondary);
+}
+
+.reset-link-wrap {
+  text-align: center;
+  margin-top: 32px;
+}
+
+footer.form-footer {
+  margin-top: 32px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 380px) {
+  h1 {
+    font-size: 28px;
+  }
+}

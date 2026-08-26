@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Таємне завдання — створити гру</title>
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="container">
+
+  <div class="page-header">
+    <div class="header-text">
+      <h1 class="gradient-text">Таємне завдання</h1>
+      <p class="subtitle">Гра-конструктор для вечірок 🎭</p>
+    </div>
+    <button type="button" class="rules-trigger" id="rulesBtn">Правила</button>
+  </div>
+
+  <form id="createForm" novalidate>
+
+    <div class="field-group">
+      <span class="group-label">Учасники</span>
+      <div id="participantsList"></div>
+      <button type="button" class="btn btn-secondary" id="addParticipantBtn">+ Додати учасника</button>
+      <div class="field-error" id="participantsError"></div>
+    </div>
+
+    <div class="field-group">
+      <span class="group-label">Де ви граєте?</span>
+      <div class="checkbox-grid" id="placesGrid"></div>
+      <p class="hint">Завдання "Будь-де" завжди включені</p>
+    </div>
+
+    <div class="field-group">
+      <span class="group-label">Складність</span>
+      <div class="checkbox-grid" id="difficultyGrid"></div>
+      <div class="field-error" id="difficultyError"></div>
+    </div>
+
+    <div class="field-group">
+      <label for="tasksPerPerson">Скільки завдань на людину?</label>
+      <div class="number-input-wrap">
+        <input type="number" id="tasksPerPerson" min="3" max="30" value="5" />
+      </div>
+    </div>
+
+    <div class="pool-counter" id="poolCounter">У пулі: — завдань</div>
+
+    <button type="submit" class="btn btn-primary" id="submitBtn" disabled>Створити гру</button>
+  </form>
+
+  <div id="resultBlock" class="hidden">
+    <div class="result-card">
+      <div class="emoji">🎉</div>
+      <h2>Ваше посилання готове!</h2>
+      <div class="link-box">
+        <input type="text" id="linkOutput" readonly />
+        <button type="button" class="btn btn-secondary" id="copyBtn">Скопіювати посилання</button>
+      </div>
+      <div class="qr-wrap" id="qrWrap"></div>
+      <p class="hint">Надішли це посилання учасникам, кожен обере своє ім'я на своєму пристрої</p>
+    </div>
+    <footer class="form-footer">
+      <button type="button" class="btn btn-secondary" id="newGameBtn" style="width:100%">Створити нову гру</button>
+    </footer>
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="rulesModal">
+  <div class="modal">
+    <h2>Як грати</h2>
+    <p>Кожен гравець отримує таємні завдання, які має непомітно виконувати впродовж вечірки. Інші намагаються здогадатися, у кого яке завдання. Гра — на інтерес, без балів. У фіналі всі розкривають картки й діляться, що вийшло.</p>
+    <button type="button" class="btn btn-primary" id="rulesCloseBtn">Зрозуміло</button>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="create.js"></script>
+</body>
+</html>
